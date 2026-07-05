@@ -1,0 +1,22 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "urirun-connector-koru"
+version = "0.1.0"
+description = "Native koru:// URI surface over koru closed-loop automation (doctor/catalog/queue-next/cycle) — compose autonomous generation as URI processes, like urivision."
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "Apache-2.0" }
+authors = [{ name = "Tom Sapletta" }]
+dependencies = ["urirun>=0.4.14"]
+
+[project.scripts]
+urirun-koru = "urirun_connector_koru.core:main"
+
+[project.entry-points."urirun.bindings"]
+koru = "urirun_connector_koru.core:urirun_bindings"
+
+[tool.setuptools.packages.find]
+include = ["urirun_connector_koru*"]
